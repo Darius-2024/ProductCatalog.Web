@@ -1,0 +1,12 @@
+<MudAlert Severity="Severity.Error" role="alert">
+    @Message
+    @if (Retry.HasDelegate)
+    {
+        <MudButton OnClick="Retry">Reintentar</MudButton>
+    }
+</MudAlert>
+
+@code {
+    [Parameter] public string Message { get; set; } = "No se pudieron cargar los datos.";
+    [Parameter] public EventCallback Retry { get; set; }
+}

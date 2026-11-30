@@ -1,0 +1,10 @@
+@page "/admin/productos/{Id}/editar"
+
+<PageTitle>Editar producto</PageTitle>
+<h1>Editar producto</h1>
+<EmptyState Message="La edición estará disponible cuando se conecte la API de administración." />
+<a href="admin/productos">Volver a productos</a>
+
+@code {
+    [Parameter] public string Id { get; set; } = "";
+}

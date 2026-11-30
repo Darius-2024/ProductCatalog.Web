@@ -1,0 +1,12 @@
+<nav aria-label="Administración">
+    <a href="admin/productos">Productos</a>
+    <a href="admin/categorias">Categorías</a>
+    @if (SignOut.HasDelegate)
+    {
+        <MudButton OnClick="SignOut">Cerrar sesión</MudButton>
+    }
+</nav>
+
+@code {
+    [Parameter] public EventCallback SignOut { get; set; }
+}
