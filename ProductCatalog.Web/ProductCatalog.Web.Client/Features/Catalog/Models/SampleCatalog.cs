@@ -4,11 +4,11 @@ internal static class SampleCatalog
 {
     public static IReadOnlyList<CatalogProduct> Products { get; } =
     [
-        new("vestido-niebla", "Vestido Niebla", "Vestido fluido en tono carbón.", "Vestidos", "images/catalog/01.webp", 85, 110, "Línea Norte", ["S", "M", "L"]),
-        new("camisa-oliva", "Camisa Oliva", "Camisa de manga corta y corte relajado.", "Camisas", "images/catalog/02.webp", 39, 55, "Estudio Sur", ["S", "M", "XL"]),
-        new("gabardina-tierra", "Gabardina Tierra", "Gabardina larga en tono coñac.", "Abrigos", "images/catalog/03.webp", 129, null, "Línea Norte", ["M", "L"]),
-        new("punto-marfil", "Punto Marfil", "Camisa de punto ligero en color marfil.", "Camisas", "images/catalog/04.webp", 65, null, "Estudio Sur", ["S", "L", "XL"]),
-        new("blazer-nocturno", "Blazer Nocturno", "Blazer de lana con hombro estructurado.", "Abrigos", "images/catalog/05.webp", 98, null, "Línea Norte", ["S", "M", "L"]),
-        new("denim-indigo", "Chaqueta Índigo", "Chaqueta de mezclilla en azul índigo.", "Chaquetas", "images/catalog/06.webp", 79, null, "Taller Denim", ["M", "L", "XL"])
+        new("bloques-creativos", "Bloques creativos", "Piezas de colores para armar figuras y estructuras.", "Juguetes", null, 18, 24),
+        new("rompecabezas-animales", "Rompecabezas de animales", "Rompecabezas ilustrado de 100 piezas.", "Juguetes", null, 12),
+        new("cesta-organizadora", "Cesta organizadora", "Cesta con asas para guardar objetos en estantes o armarios.", "Hogar", null, 16),
+        new("frasco-hermetico", "Frasco hermético", "Recipiente de vidrio con tapa para guardar alimentos secos.", "Hogar", null, 9),
+        new("vela-aromatica", "Vela aromática", "Vela de vainilla en vaso de vidrio.", "Regalos y accesorios", null, 11),
+        new("libreta-ilustrada", "Libreta ilustrada", "Libreta de tapa dura para notas, listas y dibujos.", "Regalos y accesorios", null, 8)
     ];
 }

@@ -1,0 +1,25 @@
+@inject IDialogService DialogService
+
+<MudButton OnClick="OpenLoginAsync" Variant="Variant.Filled" Color="Color.Primary" Style="border-radius: 10px; text-transform:none;">Login</MudButton>
+
+@code {
+    [Parameter] public bool OpenOnLoad { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && OpenOnLoad)
+            await OpenLoginAsync();
+    }
+
+    private async Task OpenLoginAsync()
+    {
+        await DialogService.ShowAsync<LoginDialog>("Iniciar sesión",
+            new DialogOptions
+            {
+                CloseButton = true,
+                CloseOnEscapeKey = false,
+                FullWidth = true,
+                MaxWidth = MaxWidth.Small
+            });
+    }
+}

@@ -1,5 +1,4 @@
 @page "/productos"
-@layout CatalogLayout
 @rendermode @(new InteractiveWebAssemblyRenderMode(prerender: false))
 @using System.Text.Json
 @using ProductCatalog.Web.Client.Features.Catalog.Components
@@ -7,34 +6,24 @@
 @using ProductCatalog.Web.Client.Features.Catalog.Services
 @inject CatalogApiClient Catalog
 
-<PageTitle>Colección | Product Catalog</PageTitle>
+<PageTitle>Productos | Product Catalog</PageTitle>
 
 <MudElement HtmlTag="div" Class="store">
-    <MudElement HtmlTag="header" Class="store-header">
-        <MudElement HtmlTag="div" Class="store-header-inner">
-            <MudLink Class="wordmark" Href="productos" Color="Color.Inherit" Underline="Underline.None">Product<MudText Inline="true" Typo="Typo.inherit">Catalog</MudText></MudLink>
-            <MudElement HtmlTag="nav" aria-label="Navegación del catálogo">
-                <MudLink Href="./" Color="Color.Inherit">Inicio</MudLink>
-                <MudLink Href="productos" Color="Color.Inherit" aria-current="page">Colección</MudLink>
-                <MudLink Href="login" Color="Color.Inherit">Acceso al panel</MudLink>
-            </MudElement>
-            <MudElement HtmlTag="div" Class="search">
-                <MudTextField T="string" @bind-Value="search" Immediate="true" InputType="InputType.Search"
-                              Variant="Variant.Outlined" Margin="Margin.Dense" Placeholder="Buscar en la colección"
-                              Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
-                              aria-label="Buscar productos" />
-            </MudElement>
-        </MudElement>
-    </MudElement>
-
-    <MudElement HtmlTag="main" Class="collection">
+    <MudElement HtmlTag="div" Class="collection">
         <MudBreadcrumbs Items="Breadcrumbs" Class="catalog-breadcrumb" aria-label="Ruta de navegación" />
         <MudElement HtmlTag="div" Class="collection-title">
-            <MudText Typo="Typo.h1">Colección</MudText>
+            <MudText Typo="Typo.h1">Productos</MudText>
             @if (!Catalog.IsConfigured)
             {
                 <MudText Inline="true">Productos de muestra</MudText>
             }
+        </MudElement>
+
+        <MudElement HtmlTag="div" Class="search">
+            <MudTextField T="string" @bind-Value="search" Immediate="true" InputType="InputType.Search"
+                          Variant="Variant.Outlined" Margin="Margin.Dense" Placeholder="Buscar productos"
+                          Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
+                          aria-label="Buscar productos" />
         </MudElement>
 
         @if (loading)
@@ -76,13 +65,16 @@
                             <MudNumericField T="decimal?" @bind-Value="maxPrice" Label="Hasta (USD)" Min="0" Step="0.01m"
                                              Immediate="true" HideSpinButtons="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                         </MudExpansionPanel>
-                        <MudExpansionPanel Text="Talla">
-                            @foreach (var option in Options(products.SelectMany(product => product.Sizes ?? [])))
-                            {
-                                <MudCheckBox T="bool" Label="@option" Dense="true" Value="@sizes.Contains(option)"
-                                             ValueChanged="selected => SetFilter(sizes, option, selected)" />
-                            }
-                        </MudExpansionPanel>
+                        @if (products.Any(product => product.Sizes?.Count > 0))
+                        {
+                            <MudExpansionPanel Text="Talla">
+                                @foreach (var option in Options(products.SelectMany(product => product.Sizes ?? [])))
+                                {
+                                    <MudCheckBox T="bool" Label="@option" Dense="true" Value="@sizes.Contains(option)"
+                                                 ValueChanged="selected => SetFilter(sizes, option, selected)" />
+                                }
+                            </MudExpansionPanel>
+                        }
                     </MudExpansionPanels>
                 </MudElement>
 
@@ -143,7 +135,7 @@
     private static readonly BreadcrumbItem[] Breadcrumbs =
     [
         new("Inicio", "./"),
-        new("Colección", href: null, disabled: true)
+        new("Productos", href: null, disabled: true)
     ];
 
     private IReadOnlyList<CatalogProduct> products = [];

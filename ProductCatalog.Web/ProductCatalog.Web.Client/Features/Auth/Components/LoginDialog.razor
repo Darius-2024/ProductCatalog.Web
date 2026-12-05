@@ -1,0 +1,50 @@
+@using System.ComponentModel.DataAnnotations
+
+<MudDialog TitleClass="login-dialog-title" ContentClass="login-dialog-content">
+    <DialogContent>
+        <EditForm Model="credentials" OnValidSubmit="Submit">
+            <DataAnnotationsValidator />
+            <MudStack Spacing="3">
+                <MudTextField @bind-Value="credentials.Username" For="@(() => credentials.Username)"
+                              Label="Usuario" Variant="Variant.Outlined" Required="true"
+                              Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Outlined.Person"
+                              autocomplete="username" />
+                <MudTextField @bind-Value="credentials.Password" For="@(() => credentials.Password)"
+                              Label="Contraseña" Variant="Variant.Outlined" Required="true"
+                              Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Outlined.Key"
+                              InputType="InputType.Password" autocomplete="current-password" />
+
+                @if (authenticationUnavailable)
+                {
+                    <MudAlert Severity="Severity.Info" role="status">
+                        El inicio de sesión estará disponible cuando se conecte el servicio de autenticación.
+                    </MudAlert>
+                }
+
+                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary"
+                           Class="login-submit" FullWidth="true">
+                    Ingresar
+                </MudButton>
+            </MudStack>
+        </EditForm>
+    </DialogContent>
+</MudDialog>
+
+@code {
+    private readonly LoginCredentials credentials = new();
+    private bool authenticationUnavailable;
+
+    private void Submit()
+    {
+        authenticationUnavailable = true;
+    }
+
+    private sealed class LoginCredentials
+    {
+        [Required(ErrorMessage = "Ingresa tu usuario.")]
+        public string Username { get; set; } = "";
+
+        [Required(ErrorMessage = "Ingresa tu contraseña.")]
+        public string Password { get; set; } = "";
+    }
+}

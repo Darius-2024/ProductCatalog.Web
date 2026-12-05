@@ -1,0 +1,25 @@
+@page "/sobre-nosotros"
+@using MudBlazor
+@inject IConfiguration Configuration
+
+<PageTitle>Sobre nosotros | @CompanyName</PageTitle>
+
+<div class="store">
+    <div class="collection">
+        <div class="collection-title">
+            <MudText Typo="Typo.h1">Sobre nosotros</MudText>
+        </div>
+        <MudText HtmlTag="p">@AboutText</MudText>
+        <MudLink Href="productos">Ver productos</MudLink>
+    </div>
+</div>
+
+@code {
+    private string CompanyName => Configuration["Company:Name"]?.Trim() is { Length: > 0 } name && name != "ProductCatalog"
+        ? name
+        : "Maison D&A";
+
+    private string AboutText => Configuration["Company:About"]?.Trim() is { Length: > 0 } about
+        ? about
+        : "Reunimos juguetes, artículos para el hogar, regalos y accesorios. Explora el catálogo por categoría para encontrar juegos, objetos útiles para la casa y detalles para regalar.";
+}
