@@ -1,0 +1,83 @@
+@page "/"
+@page "/contacto"
+@using MudBlazor
+@inject IConfiguration Configuration
+@inject NavigationManager Navigation
+
+<PageTitle>@(IsContactPage ? "Contacto" : "Inicio") | @CompanyName</PageTitle>
+
+<div class="store">
+    <MudElement HtmlTag="div" Class="collection">
+        @if (!IsContactPage)
+        {
+            <section class="store-intro">
+                <MudText Typo="Typo.h1">Juguetes, hogar y regalos</MudText>
+                <MudText HtmlTag="p">Encuentra juegos para compartir, artículos prácticos para la casa y detalles para regalar.</MudText>
+                <MudLink Color="Color.Inherit" Underline="Underline.None" Class="company-action" Href="productos">Ver productos</MudLink>
+            </section>
+        }
+
+        <MudElement HtmlTag="div" Class="@(IsContactPage ? null : "company-content")">
+            @if (!IsContactPage)
+            {
+                <MudElement HtmlTag="section" Class="company-card" aria-labelledby="categorias-title">
+                    <MudText Typo="Typo.h2" id="categorias-title">Qué puedes encontrar</MudText>
+                    <ul class="store-departments">
+                        <li><strong>Juguetes</strong> Bloques, rompecabezas y juegos.</li>
+                        <li><strong>Hogar</strong> Artículos de cocina, organización y decoración.</li>
+                        <li><strong>Regalos y accesorios</strong> Detalles para distintas ocasiones.</li>
+                    </ul>
+                </MudElement>
+            }
+
+            <MudElement HtmlTag="section" Class="company-card" id="contacto" aria-labelledby="contacto-title">
+                <MudText Typo="@(IsContactPage ? Typo.h1 : Typo.h2)" id="contacto-title">Contacto</MudText>
+                <MudText HtmlTag="p">¿Tienes preguntas sobre un producto, su disponibilidad o tu pedido?</MudText>
+                @if (Email is null && WhatsApp.Length == 0 && Address is null && Hours is null)
+                {
+                    <MudText HtmlTag="p">Los datos de atención se publicarán aquí próximamente.</MudText>
+                }
+                else
+                {
+                    <dl>
+                        @if (Email is { } email)
+                        {
+                            <dt>Correo</dt>
+                            <dd><MudLink Color="Color.Inherit" Underline="Underline.None" Href="@($"mailto:{email}")">@email</MudLink></dd>
+                        }
+                        @if (WhatsApp.Length > 0)
+                        {
+                            <dt>WhatsApp</dt>
+                            <dd><MudLink Color="Color.Inherit" Underline="Underline.None" Href="@($"https://wa.me/{WhatsApp}")">@($"+{WhatsApp}")</MudLink></dd>
+                        }
+                        @if (Address is { } address)
+                        {
+                            <dt>Dirección</dt>
+                            <dd>@address</dd>
+                        }
+                        @if (Hours is { } hours)
+                        {
+                            <dt>Horario</dt>
+                            <dd>@hours</dd>
+                        }
+                    </dl>
+                }
+            </MudElement>
+        </MudElement>
+    </MudElement>
+</div>
+
+@code {
+    private bool IsContactPage => string.Equals(Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0].TrimEnd('/'), "contacto", StringComparison.OrdinalIgnoreCase);
+    private string CompanyName => CompanyValue("Name") is { } name && name != "ProductCatalog" ? name : "Maison D&A";
+    private string? Email => CompanyValue("Email");
+    private string WhatsApp => string.Concat((CompanyValue("WhatsApp") ?? "").Where(char.IsAsciiDigit));
+    private string? Address => CompanyValue("Address");
+    private string? Hours => CompanyValue("Hours");
+
+    private string? CompanyValue(string key)
+    {
+        var value = Configuration[$"Company:{key}"]?.Trim();
+        return string.IsNullOrEmpty(value) ? null : value;
+    }
+}

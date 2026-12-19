@@ -1,0 +1,10 @@
+<MudImage Src="@Source" FallbackSrc="@Placeholder" Alt="@Alt" Fluid="true" loading="lazy" />
+
+@code {
+    private const string Placeholder = "images/product-placeholder.webp";
+
+    [Parameter] public string? Url { get; set; }
+    [Parameter] public string Alt { get; set; } = "";
+
+    private string Source => string.IsNullOrWhiteSpace(Url) ? Placeholder : Url;
+}

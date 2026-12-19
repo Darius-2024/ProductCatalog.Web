@@ -1,0 +1,33 @@
+@using ProductCatalog.Web.Client.Features.Catalog.Models
+
+<MudLink Class="product-card" Href="@DetailUrl" Color="Color.Inherit" Underline="Underline.None">
+    <MudElement HtmlTag="div" Class="photo">
+        <ProductImage Url="@Product.ImageUrl" Alt="@Product.Name" />
+        @if (Product.OriginalPrice > Product.Price)
+        {
+            <MudText HtmlTag="span" Class="sale">Oferta</MudText>
+        }
+    </MudElement>
+    <MudElement HtmlTag="div" Class="caption">
+        <MudElement HtmlTag="div">
+            <MudText Typo="Typo.h2">@Product.Name</MudText>
+            <MudText HtmlTag="small">@(Product.Brand ?? Product.Category)</MudText>
+        </MudElement>
+        @if (Product.Price is decimal price)
+        {
+            <MudElement HtmlTag="div" Class="price">
+                <MudText HtmlTag="strong" Typo="Typo.inherit">@CatalogProduct.FormatPrice(price)</MudText>
+                @if (Product.OriginalPrice is decimal original && original > price)
+                {
+                    <MudText HtmlTag="del">@CatalogProduct.FormatPrice(original)</MudText>
+                }
+            </MudElement>
+        }
+    </MudElement>
+</MudLink>
+
+@code {
+    [Parameter, EditorRequired] public CatalogProduct Product { get; set; } = default!;
+
+    private string DetailUrl => $"productos/{Uri.EscapeDataString(Product.Id)}";
+}

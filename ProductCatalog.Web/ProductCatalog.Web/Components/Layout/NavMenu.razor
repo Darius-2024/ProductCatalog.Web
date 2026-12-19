@@ -1,0 +1,38 @@
+@using MudBlazor
+@using ProductCatalog.Web.Client.Features.Auth.Components
+@inject IConfiguration Configuration
+@inject NavigationManager Navigation
+
+<MudElement HtmlTag="header" Class="store-header">
+    <MudElement HtmlTag="div" Class="store-header-inner company-header">
+        <MudLink Color="Color.Inherit" Underline="Underline.None" Class="wordmark" Href="./">
+            @if (CompanyName == "ProductCatalog")
+            {
+                <text>Maison</text><span>D&A</span>
+            }
+            else
+            {
+                @CompanyName
+            }
+        </MudLink>
+        <MudElement HtmlTag="nav" aria-label="Navegación principal">
+            <MudLink Color="Color.Inherit" Underline="Underline.None" Href="./" aria-current="@CurrentPage("")">Inicio</MudLink>
+            <MudLink Color="Color.Inherit" Underline="Underline.None" Href="productos" aria-current="@CurrentPage("productos")">Productos</MudLink>
+            <MudLink Color="Color.Inherit" Underline="Underline.None" Href="sobre-nosotros" aria-current="@CurrentPage("sobre-nosotros")">Sobre nosotros</MudLink>
+            <MudLink Color="Color.Inherit" Underline="Underline.None" Href="contacto" aria-current="@CurrentPage("contacto")">Contacto</MudLink>
+        </MudElement>
+        <LoginButton @rendermode="@(new InteractiveWebAssemblyRenderMode(prerender: false))" />
+    </MudElement>
+</MudElement>
+
+@code {
+    private string CompanyName => Configuration["Company:Name"]?.Trim() is { Length: > 0 } name
+        ? name
+        : "ProductCatalog";
+
+    private string? CurrentPage(string path)
+    {
+        var currentPath = Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0].TrimEnd('/');
+        return string.Equals(currentPath, path, StringComparison.OrdinalIgnoreCase) ? "page" : null;
+    }
+}

@@ -1,0 +1,17 @@
+@using ProductCatalog.Web.Client.Features.Admin.Products.Models
+
+<EditForm Model="Product" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <MudTextField Label="Nombre" @bind-Value="Product.Name" />
+    <MudTextField Label="Descripción" @bind-Value="Product.Description" />
+    <MudTextField Label="Categoría" @bind-Value="Product.CategoryId" />
+    <MudTextField Label="URL de imagen" @bind-Value="Product.ImageUrl" />
+    <SubmitButton Busy="Busy" Disabled="@(!Save.HasDelegate)">Guardar</SubmitButton>
+</EditForm>
+
+@code {
+    [Parameter, EditorRequired] public ProductInput Product { get; set; } = default!;
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public EventCallback Save { get; set; }
+}

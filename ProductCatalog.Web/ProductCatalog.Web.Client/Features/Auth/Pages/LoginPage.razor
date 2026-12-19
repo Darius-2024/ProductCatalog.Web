@@ -1,0 +1,6 @@
+@page "/login"
+@using ProductCatalog.Web.Client.Features.Auth.Components
+
+<PageTitle>Iniciar sesión</PageTitle>
+<h1>Iniciar sesión</h1>
+<LoginButton OpenOnLoad="true" @rendermode="@(new InteractiveWebAssemblyRenderMode(prerender: false))" />

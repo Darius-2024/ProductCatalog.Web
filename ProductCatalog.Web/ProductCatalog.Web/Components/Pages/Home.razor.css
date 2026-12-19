@@ -1,0 +1,95 @@
+.store ::deep .company-card dd a:hover {
+    text-decoration: underline;
+}
+
+.store ::deep .company-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.store ::deep .company-card {
+    min-width: 0;
+    padding: clamp(18px, 4vw, 36px);
+    border: 1px solid var(--catalog-lilac);
+    border-radius: var(--catalog-radius);
+    background: #fff;
+    scroll-margin-top: 20px;
+}
+
+.store ::deep .company-card h2 {
+    margin: 0 0 12px;
+    font: 400 clamp(1.55rem, 3vw, 2.25rem)/1.15 Georgia, serif;
+}
+
+.store ::deep .company-card p {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--catalog-muted);
+    line-height: 1.65;
+}
+
+.store-intro ::deep .company-action {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 16px;
+    border-radius: var(--catalog-control-radius);
+    background: var(--catalog-purple);
+    color: #fff;
+}
+
+.store-intro ::deep .company-action:hover {
+    background: var(--catalog-hover);
+}
+
+.store ::deep .company-card dl {
+    margin: 0;
+}
+
+.store ::deep .company-card dd {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 680px) {
+    .store ::deep .company-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.store ::deep .company-card#contacto {
+    background: var(--catalog-mint);
+}
+
+.store-intro {
+    margin-bottom: 16px;
+    padding: clamp(24px, 6vw, 64px);
+    border: 1px solid var(--catalog-lilac);
+    border-radius: var(--catalog-radius);
+    background: var(--catalog-pink);
+}
+
+.store-intro ::deep h1 {
+    margin: 0 0 12px;
+    font: 400 clamp(2.3rem, 6vw, 4rem)/1.05 Georgia, serif;
+}
+
+.store-departments {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.store-departments strong {
+    display: block;
+}
+
+.store ::deep .company-card#contacto h1 {
+    margin: 0 0 12px;
+    font: 400 clamp(2rem, 5vw, 3rem)/1.15 Georgia, serif;
+}
+
+.store ::deep .company-card#contacto p + :is(p, dl) {
+    margin-top: 12px;
+}

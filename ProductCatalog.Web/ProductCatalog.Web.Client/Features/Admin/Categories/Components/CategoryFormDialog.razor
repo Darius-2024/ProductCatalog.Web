@@ -1,0 +1,25 @@
+@using ProductCatalog.Web.Client.Features.Admin.Categories.Models
+
+<MudDialog>
+    <DialogContent>
+        <EditForm Model="category" OnValidSubmit="Confirm">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <MudTextField Label="Nombre de la categoría" @bind-Value="category.Name" />
+            <SubmitButton>Guardar</SubmitButton>
+            <MudButton OnClick="Cancel">Cancelar</MudButton>
+        </EditForm>
+    </DialogContent>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance Dialog { get; set; } = default!;
+    [Parameter] public string? Name { get; set; }
+
+    private readonly CategoryInput category = new();
+
+    protected override void OnInitialized() => category.Name = Name ?? "";
+
+    private void Confirm() => Dialog.Close(DialogResult.Ok(category));
+    private void Cancel() => Dialog.Cancel();
+}
